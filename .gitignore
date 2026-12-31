@@ -1,0 +1,25 @@
+# runtime / data
+data/
+*.db
+*.db-wal
+*.db-shm
+raw/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# android build outputs (keep checked-in dist/ release APKs)
+wearos/app/build/
+wearos/.gradle/
+wearos/build/
+wearos/local.properties
+wearos/app/libs/*.aar
+
+# secrets — never commit
+*.env
+.env
+secrets.yaml
+local.properties
+token*

@@ -1,0 +1,22 @@
+services:
+  sealth:
+    build: .
+    ports:
+      - "${SEALTH_INGEST_PORT:-8768}:8768"   # ingest API (POST /health/v1)
+      - "${SEALTH_WEB_PORT:-8080}:8080"     # dashboard PWA
+    environment:
+      SEALTH_TZ: ${SEALTH_TZ:-UTC}
+      SEALTH_INGEST_PORT: "8768"
+      SEALTH_WEB_PORT: "8080"
+    volumes:
+      - sealth-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import os,urllib.request; t=open(os.environ['SEALTH_DATA_DIR']+'/token').read().strip(); r=urllib.request.Request('http://127.0.0.1:8768/health', headers={'X-Health-Token': t}); urllib.request.urlopen(r, timeout=4)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  sealth-data:
